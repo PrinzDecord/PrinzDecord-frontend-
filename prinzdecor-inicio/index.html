@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b3d">
+  <title>PrinzDecor | Diseño de interiores y más</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalogo.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inicio">Saltar al contenido</a>
+  <header class="header">
+    <div class="header-inner">
+      <a class="logo" href="#inicio" aria-label="PrinzDecor, inicio">
+        <img src="assets/logo-prinz.png" alt="PrinzDecor. Diseño de Interiores y más"><img class="logo-light-text" src="assets/logo-prinz.png" alt="" aria-hidden="true">
+      </a>
+      <button class="menu-button" id="menu-button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" type="button"><span></span><span></span><span></span></button>
+    </div>
+    <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
+    <nav class="menu" id="menu" aria-label="Menú principal" aria-modal="true" role="dialog" aria-hidden="true" inert>
+      <div class="drawer-header">
+        <a class="drawer-logo" href="#inicio" aria-label="PrinzDecor, inicio"><img src="assets/logo-prinz.png" alt="PrinzDecor. Diseño de Interiores y más"><img class="drawer-logo-light-text" src="assets/logo-prinz.png" alt="" aria-hidden="true"></a>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Cerrar menú"><span></span><span></span></button>
+      </div>
+      <div class="menu-inner">
+        <div class="menu-copy">
+          <p class="menu-eyebrow">PRINZDECOR · DISEÑO DE INTERIORES Y MÁS</p>
+          <div class="menu-links">
+            <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg><span>Inicio</span></a>
+            <a href="#productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 9h16M9 5v15"/></svg><span>Nuestros productos</span></a>
+            <a href="https://wa.me/51991099637?text=Hola%20PrinzDecor%2C%20quiero%20agendar%20una%20visita%20gratuita." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h3"/></svg><span>Agenda tu visita</span></a>
+            <a href="https://wa.me/51991099637?text=Hola%20PrinzDecor%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9 7.3 7.4 9c1.3 2.9 3.6 5.2 6.6 6.6l1.7-1.6 3.8 2.5-.8 3c-.2.6-.8 1-1.4 1C10.1 20 4 13.9 3.5 6.7c0-.6.4-1.2 1-1.4z"/></svg><span>Contáctanos</span></a>
+          </div>
+          <div class="menu-contact">
+            <div><p>Hablemos de tu espacio</p><a class="menu-phone" href="https://wa.me/51991099637" target="_blank" rel="noopener noreferrer">991 099 637 <span aria-hidden="true">↗</span></a><small>Visita gratuita a domicilio · Lima</small></div>
+            <div><p>Síguenos</p><div class="socials">
+              <a href="https://www.facebook.com/PRINZDECOROLLER/?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook de PrinzDecor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 20v-7h2.5l.4-3h-2.9V8.1c0-.9.3-1.5 1.5-1.5h1.5V3.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.9V10H8v3h2.5v7z"/></svg></a>
+              <a href="https://www.instagram.com/prinzdecor_roller/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PrinzDecor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".8" class="social-dot"/></svg></a>
+              <a href="https://www.tiktok.com/@prinzdecor?_r=1&amp;_t=ZS-9CJfFl1Fexo" target="_blank" rel="noopener noreferrer" aria-label="TikTok de PrinzDecor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.1a3.7 3.7 0 1 1-3.7-3.7c.3 0 .6 0 .9.1v2.1a1.7 1.7 0 1 0 .8 1.5V4h2zm0 0c.2 2.4 1.6 3.9 4 4.2v2a6.5 6.5 0 0 1-4-1.6"/></svg></a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-label="Presentación de PrinzDecor">
+      <div class="slide active" data-slide="0" aria-hidden="false">
+        <img class="slide-image" src="assets/inicio.png" alt="Sala con cortinas en tonos naturales" fetchpriority="high">
+        <div class="shade"></div>
+        <div class="content"><p class="overline">DISEÑO DE INTERIORES Y MÁS</p><h1>ESPACIOS QUE<br>INSPIRAN</h1><a class="hero-link" href="https://wa.me/51991099637?text=Hola%20PrinzDecor%2C%20quiero%20agendar%20una%20visita%20gratuita." target="_blank" rel="noopener noreferrer"><span class="link-dot"></span> Agenda tu visita gratuita <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="slide" data-slide="1" aria-hidden="true" inert>
+        <img class="slide-image" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=2000&amp;q=85" alt="Ambiente residencial luminoso" loading="lazy">
+        <div class="shade"></div>
+        <div class="content"><p class="overline">CORTINAS Y SOLUCIONES PARA TU HOGAR</p><h2>LUZ A TU<br>MANERA</h2><a class="hero-link" href="https://wa.me/51991099637?text=Hola%20PrinzDecor%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20cortinas." target="_blank" rel="noopener noreferrer"><span class="link-dot"></span> Solicitar cotización <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="controls">
+        <div class="pagination" role="group" aria-label="Seleccionar imagen"><button class="dot active" type="button" aria-label="Mostrar imagen 1" aria-pressed="true"></button><button class="dot" type="button" aria-label="Mostrar imagen 2" aria-pressed="false"></button></div>
+        <div class="arrows"><button class="arrow" id="previous" type="button" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="arrow" id="next" type="button" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      </div>
+    </section>
+    <section class="catalog-section" id="productos" aria-labelledby="catalog-title">
+      <div class="catalog-wrap">
+        <div class="catalog-heading"><div><p class="catalog-kicker">LA COLECCIÓN · PRINZDECOR</p><h2 id="catalog-title">Nuestros productos<span>.</span></h2></div><p>Descubre nuestras soluciones para interiores y exteriores. Elige un producto y solicita tu cotización.</p></div>
+        <div class="catalog-tools"><div class="catalog-filters" role="group" aria-label="Categorías de productos"><button type="button" class="catalog-filter active" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" class="catalog-filter" data-filter="Cortinas" aria-pressed="false">Cortinas</button><button type="button" class="catalog-filter" data-filter="Roller" aria-pressed="false">Roller</button><button type="button" class="catalog-filter" data-filter="Motorización" aria-pressed="false">Motorización</button><button type="button" class="catalog-filter" data-filter="Alfombras y papel tapiz" aria-pressed="false">Alfombras y papel tapiz</button><button type="button" class="catalog-filter" data-filter="Puertas de ducha" aria-pressed="false">Puertas de ducha</button><button type="button" class="catalog-filter" data-filter="Toldos" aria-pressed="false">Toldos</button></div><label class="catalog-search"><span>Buscar</span><input type="search" id="catalog-search" placeholder="Producto o categoría" autocomplete="off"></label></div>
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <p class="catalog-disclaimer">Imágenes referenciales. Las fotografías de los productos se actualizarán próximamente.</p>
+      </div>
+    </section>
+  </main>
+  <a class="whatsapp" href="https://wa.me/51991099637?text=Hola%20PrinzDecor%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" aria-label="Escribir a PrinzDecor por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 11.7a8.3 8.3 0 0 1-12.3 7.4L3 20.4l1.3-4.8a8.3 8.3 0 1 1 16.1-3.9Z"/><path d="M8.8 8.4c.2-.4.4-.5.6-.5h.5c.2 0 .3.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2 2 .2.1.4.1.6-.1l.7-.7c.2-.2.4-.3.6-.2l1.6.8c.3.1.4.3.4.5 0 .3-.2.9-.6 1.2-.4.4-1 .6-1.6.5-.7-.1-1.6-.4-2.6-.9-1-.6-2-1.5-2.7-2.5-.7-.9-.9-1.7-1-2.3-.1-.6 0-1.1.3-1.5.2-.3.4-.4.6-.4Z"/></svg></a>
+</body>
+</html>
