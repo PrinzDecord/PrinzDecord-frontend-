@@ -17,7 +17,7 @@ function setMenu(open, returnFocus = false) {
     closeButton.focus();
     headerInner.inert = true;
   } else {
-    headerInner.inert = false;
+    headerInner.inert = false;   dw
   }
   if (returnFocus) menuButton.focus();
 }
