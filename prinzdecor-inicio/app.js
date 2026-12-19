@@ -17,7 +17,7 @@ function setMenu(open, returnFocus = false) {
     closeButton.focus();
     headerInner.inert = true;
   } else {
-    headerInner.inert = false;   dw
+    headerInner.inert = false;
   }
   if (returnFocus) menuButton.focus();
 }
@@ -94,7 +94,7 @@ function showProducts() {
   const query = catalogSearch.value.trim().toLocaleLowerCase('es');
   const items = productos.filter(product => (activeCategory === 'Todos' || product.categoria === activeCategory) && (!query || (product.nombre + ' ' + product.categoria + ' ' + product.detalle).toLocaleLowerCase('es').includes(query)));
   catalogCount.textContent = items.length + (items.length === 1 ? ' producto' : ' productos');
-  catalogGrid.innerHTML = items.map((product, index) => `<article class="catalog-card catalog-reveal"><a href="producto.html?id=${encodeURIComponent(product.id)}" class="catalog-media" aria-label="Ver ${product.nombre}"><img src="${product.foto}" data-alternativa="${product.fotoAlternativa}" alt="" loading="lazy"><span class="catalog-image-note">Imagen referencial</span><span class="catalog-card-arrow" aria-hidden="true">↗</span></a><div class="catalog-card-meta"><span>${product.categoria}</span><span>${String(index + 1).padStart(2, '0')}</span></div><h3><a href="producto.html?id=${encodeURIComponent(product.id)}">${product.nombre}</a></h3><p>${product.detalle}</p><a class="catalog-card-link" href="producto.html?id=${encodeURIComponent(product.id)}">Ver producto <span aria-hidden="true">↗</span></a></article>`).join('');
+  catalogGrid.innerHTML = items.map((product, index) => `<article class="catalog-card catalog-reveal"><a href="producto.html?id=${encodeURIComponent(product.id)}" class="catalog-media" aria-label="Ver ${product.nombre}"><img src="${product.foto}" data-alternativa="${product.fotoAlternativa || ''}" alt="" loading="lazy"><span class="catalog-image-note">Imagen referencial</span><span class="catalog-card-arrow" aria-hidden="true">↗</span></a><div class="catalog-card-meta"><span>${product.categoria}</span><span>${String(index + 1).padStart(2, '0')}</span></div><h3><a href="producto.html?id=${encodeURIComponent(product.id)}">${product.nombre}</a></h3><p>${product.detalle}</p><div class="catalog-card-actions catalog-actions-three">${tienePrecioFijo(product) ? `<span class="catalog-price">${textoPrecio(product)}</span>` : `<a class="price-consult" href="https://wa.me/51991099637?text=${encodeURIComponent(`Hola PrinzDecor, quisiera consultar el precio de ${product.nombre}.`)}" target="_blank" rel="noopener noreferrer">Consultar precio</a>`}<a class="catalog-card-link" href="producto.html?id=${encodeURIComponent(product.id)}">Ver producto <span aria-hidden="true">↗</span></a><button class="add-product" type="button" data-add-product="${product.id}" aria-label="Comprar: agregar ${product.nombre} a la lista de cotización"><span aria-hidden="true">+</span> Comprar</button></div></article>`).join('');
   if (!items.length) catalogGrid.innerHTML = '<p class="catalog-empty">No encontramos productos con esa búsqueda. Prueba con otro nombre.</p>';
   gestionarImagenes(catalogGrid);
   animateCatalog();
@@ -106,3 +106,43 @@ catalogFilters.forEach(button => button.addEventListener('click', () => {
 }));
 catalogSearch.addEventListener('input', showProducts);
 showProducts();
+document.querySelectorAll('[data-year]').forEach(element => { element.textContent = new Date().getFullYear(); });
+
+// El movimiento de los logotipos se puede pausar.
+const brandMarquee = document.querySelector('[data-brand-marquee]');
+const brandToggle = document.querySelector('[data-brand-toggle]');
+if (brandMarquee && brandToggle) {
+  const brandReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncBrandMotion() {
+    const paused = brandMarquee.classList.contains('is-paused');
+    brandToggle.hidden = brandReducedMotion.matches;
+    brandToggle.textContent = paused ? 'Reanudar movimiento' : 'Pausar movimiento';
+    brandToggle.setAttribute('aria-pressed', String(paused));
+  }
+  brandToggle.addEventListener('click', () => {
+    brandMarquee.classList.toggle('is-paused');
+    syncBrandMotion();
+  });
+  brandReducedMotion.addEventListener?.('change', syncBrandMotion);
+  syncBrandMotion();
+}
+
+// Animación progresiva: el contenido sigue visible si no hay JavaScript o se reduce el movimiento.
+const aboutLight = document.querySelector('[data-about-light]');
+if (aboutLight) {
+  const aboutReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!aboutReduced.matches && 'IntersectionObserver' in window) {
+    aboutLight.classList.add('about-motion-ready');
+    const aboutObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { aboutLight.classList.add('about-is-visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: .08 });
+    aboutObserver.observe(aboutLight);
+  }
+  aboutLight.querySelectorAll('[data-about-photo]').forEach(photo => {
+    photo.addEventListener('error', () => {
+      if (!photo.dataset.fallbackUsed) { photo.dataset.fallbackUsed = 'true'; photo.alt = 'Ambiente con cortinas; imagen de muestra'; photo.src = 'assets/inicio.png'; }
+    });
+  });
+}
