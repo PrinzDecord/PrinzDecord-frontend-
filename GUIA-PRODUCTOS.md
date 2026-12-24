@@ -1,17 +1,37 @@
-# Cómo actualizar los productos de PrinzDecor
+# Guía de productos y modelos
 
-El catálogo está en `catalogo.js`, dentro de la lista `productos`. Cada producto tiene un identificador (`id`) único, nombre, categoría, descripción breve y fotografía. Las fotos actuales son referenciales.
+## Cambiar una ficha
 
-Para agregar uno, copia un producto existente dentro de la lista y modifica sus datos. Ejemplo de formato (los datos son de demostración):
+1. Edita la entrada correspondiente en **catalogo.js**. Conserva su identificador. Es la clave de los enlaces, cotizaciones, favoritos, imágenes y modelos.
+2. Modifica nombre, categoría, detalle y descripción. Usa texto de confianza. Si necesitas comillas simples dentro de una cadena, escápalas. Las categorías del menú y los filtros se calculan automáticamente.
+3. Si conoces el precio unitario en soles, añade la propiedad numérica `precio` al objeto. Al omitirla o usar `null`, la web pide consultar el precio. Una combinación de productos con y sin precio solo suma el subtotal de las unidades con precio.
+4. Para cambiar la imagen reemplaza el WebP del mismo identificador en **assets/**. También puedes especificar una propiedad `foto` con una ruta relativa. Prefiere encuadres cuadrados, con el producto centrado para que admita recorte en móvil.
+5. Revisa los consejos de **comparar.js**, las recomendaciones de **app.js**, la galería de **editorial.js** y los tres ambientes de **inicio.js** cuando cambie la oferta.
 
-```js
-{ id:'ejemplo-cortina', nombre:'Cortina de ejemplo', categoria:'Cortinas', detalle:'Descripción del producto', foto:'assets/foto-ejemplo.jpg', precio:150.00 },
+Los controles de preferencias que corresponden a cada pieza se definen en **carrito.js**. La función `colorsFor` distingue los tonos de melamina, con Roble y Nogal, de la paleta general. El tono elegido se transfiere a la ficha al aplicar el cambio. El asesor toma las medidas en la visita. El formulario incluye el ambiente y, cuando corresponde, el tono. Se admiten de 1 a 99 unidades por combinación.
+
+## Modificar los modelos
+
+El visor usa geometrías paramétricas de Three.js. El archivo GLB es una exportación independiente de la pose inicial. Para cambiar lo que aparece al mover el deslizador, edita la geometría en **fuente-3d/**.
+
+- **melamina.mjs** construye la cocina y el clóset con sus mecanismos de apertura. **piezas.mjs** contiene utilidades para construir las piezas.
+- **textiles.mjs** construye las cortinas, los estores y los rollers.
+- **objetos.mjs** construye los motores, la alfombra, el papel, la corredera y el toldo.
+- **visor.mjs** controla la cámara, luces, encuadre, órbita, zoom y uso de memoria.
+- **exportar.mjs** genera y vuelve a leer los GLB para verificar la geometría, los materiales y las dimensiones.
+
+Para reconstruir con Node.js 24 y npm, abre una terminal en **fuente-3d/** y ejecuta lo siguiente.
+
+```powershell
+npm ci
+npm run build
+npm run exportar
 ```
 
-- `id`: debe ser único y sin espacios; no cambies los ID actuales sin necesidad, porque la lista de cotización usa esos identificadores.
-- `foto`: guarda la imagen en la carpeta `assets` e indica su ruta, o utiliza una URL autorizada.
-- `precio`: escríbelo como número en soles, sin `S/` ni comillas. Si el precio es a consultar, elimina `precio` o escribe `precio:null`.
-- `categoria`: usa una de las categorías ya existentes para que funcionen los filtros. Si necesitas una categoría nueva, también habrá que agregar su filtro en la página.
-- Cada producto debe ir separado del siguiente por una coma.
+El primer comando descarga dependencias de desarrollo. La compilación actualiza **assets/visor-3d.js**. La exportación actualiza **modelos/**. Para exportar solo una pieza usa, por ejemplo, `npm run exportar -- ripple-fold`. El sitio ya incluye los resultados. Si compartes la web tras recompilar, excluye la carpeta de dependencias node_modules.
 
-El precio aparecerá en el catálogo, la página del producto, la lista y el mensaje de WhatsApp. La lista es para solicitar una cotización; no procesa pagos. Guarda los cambios y actualiza la página para comprobarlos. Para que los visitantes vean los cambios en la página publicada, también tendrás que actualizar los archivos en el hosting.
+Para una pieza nueva, añade su identificador al catálogo, una fotografía local, sus preferencias y la función que construye el grupo 3D. Registra el identificador en el exportador y en el visor y en el módulo de geometría correspondiente. Usa el eje Y vertical y el eje Z positivo hacia el observador. Devuelve el grupo, la posición inicial de 0 a 1, el texto del control y una función que ajuste la apertura o acción.
+
+## Prueba rápida
+
+Comprueba escritorio y móvil. Revisa los filtros, el comparador, la carga de la foto y el modelo, la edición de preferencias, la variante reflejada en la lista y el borrador de WhatsApp antes de compartir cambios. En el visor puedes usar las flechas del teclado y los signos más y menos con el lienzo enfocado. Esc cierra la ventana.

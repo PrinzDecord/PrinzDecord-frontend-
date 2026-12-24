@@ -1,0 +1,52 @@
+.viewer{width:min(1160px,94vw);max-width:100%;max-height:94dvh;border-radius:14px;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 90px #111b3b40}
+.viewer::backdrop{background:#0a153c80}
+.v-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,35%);position:relative;min-height:min(720px,85dvh)}
+.v-close{position:absolute;top:18px;right:18px;z-index:3;background:var(--paper);width:40px;height:40px}
+.v-left{position:relative;min-height:490px;background:radial-gradient(ellipse at 50% 42%,#fffcf8,#e7e2da)}
+.v-stage{display:grid;position:absolute;inset:18px 16px 78px;place-items:center;overflow:hidden;outline:none}
+.v-stage canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+.v-stage canvas:focus-visible{outline-offset:-4px}
+.v-stage canvas:active{cursor:grabbing}
+.v-stage img{width:100%;height:100%;position:absolute;object-fit:contain}
+.v-tools{display:flex;gap:8px;position:absolute;left:50%;bottom:24px;transform:translateX(-50%)}
+.v-tools .round{background:#ffffffdf;border:1px solid #111b3b12;box-shadow:0 3px 12px #111b3b09}
+.v-tools button:hover{background:var(--ink)}
+.v-tools .ic{width:19px}
+.v-info{padding:66px clamp(28px,3vw,46px) 42px;align-self:center}
+.v-info h2{font-size:clamp(38px,3.8vw,54px);margin:20px 0 12px;text-wrap:balance;overflow-wrap:anywhere}
+.v-help,.v-note{font-size:14px;color:var(--muted);text-wrap:pretty}
+.v-slider{border-top:1px solid var(--line);padding-top:22px;margin-top:25px}
+.v-slider label,.v-colors p{font-size:14px;font-weight:550;display:flex;gap:10px;justify-content:space-between}
+.v-slider output,.v-colors p span{font-weight:400;color:var(--muted)}
+.v-slider input{width:100%;height:28px;margin:8px 0 0;accent-color:var(--accent);cursor:pointer}
+.v-colors{margin-top:16px}
+.v-colors>div{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.v-colors button{border-radius:50%;width:clamp(29px,2.4vw,36px);aspect-ratio:1;background:var(--tone);border:1px solid #0002}
+.v-colors button:first-child{background:linear-gradient(135deg,transparent 47%,#8b8279 48% 52%,transparent 53%)}
+.v-colors button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.v-colors button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.v-colors button:hover{box-shadow:0 0 0 3px var(--sand)}
+.v-confirm{width:100%;margin:30px 0 16px}
+.v-download{font-size:13px;display:flex;justify-content:center;gap:8px;align-items:center;padding:6px 0}
+.v-download .ic{width:17px;height:17px}
+.v-download:hover{color:var(--accent)}
+.v-note{font-size:12px;margin-top:16px;text-align:center}
+@media(max-width:760px){
+  .viewer{width:100%;height:100dvh;max-height:none;border-radius:0}
+  .v-frame{display:block}
+  .v-left{min-height:0;height:clamp(285px,47svh,520px)}
+  .v-stage{inset:24px 12px 58px}
+  .v-close{position:fixed;top:14px;right:14px}
+  .v-tools{bottom:12px}
+  .v-tools .round{width:38px;height:38px}
+  .v-info{padding:24px 6vw 32px}
+  .v-info h2{font-size:36px;margin:12px 0 4px}
+  .v-help{font-size:13px}
+  .v-slider{margin-top:14px;padding-top:13px}
+  .v-slider input{margin-top:6px;height:36px}
+  .v-colors{margin-top:7px}
+  .v-colors>div{gap:11px}
+  .v-confirm{margin:22px 0 8px}
+}
+.v-stage canvas{filter:drop-shadow(3px 10px 10px #30292224)}
+@media(max-width:370px){.v-colors>div{gap:7px}.v-colors button{width:28px}}

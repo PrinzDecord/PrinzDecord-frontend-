@@ -1,0 +1,17 @@
+{
+  "name": "prinzdecor-visor",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild visor.mjs --bundle --minify --target=es2020 --legal-comments=inline --outfile=../assets/visor-3d.js",
+    "exportar": "node exportar.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2"
+  }
+}
